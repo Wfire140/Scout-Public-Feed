@@ -42,6 +42,23 @@ class MirrorTests(unittest.TestCase):
     def test_valid_schema_v1(self):
         self.assertEqual(mirror.decode(encoded(sample())), sample())
 
+    def test_missing_search_id_reports_safe_index(self):
+        value = sample()
+        value["searches"] = [copy.deepcopy(value["searches"][0]) for _ in range(4)]
+        for index, search in enumerate(value["searches"]):
+            search["id"] = f"fixture-{index}"
+        value["searches"][3].pop("id")
+        value["searches"][3]["name"] = "Private name"
+        with self.assertRaisesRegex(ValueError, r"search\[3\].*missing=.*id") as error:
+            mirror.decode(encoded(value))
+        self.assertNotIn("Private name", str(error.exception))
+
+    def test_duplicate_search_id_reports_safe_index(self):
+        value = sample()
+        value["searches"].append(copy.deepcopy(value["searches"][0]))
+        with self.assertRaisesRegex(ValueError, r"search\[1\].*duplicate id"):
+            mirror.decode(encoded(value))
+
     def test_malformed_json(self):
         with self.assertRaises(ValueError):
             mirror.decode(b"{")

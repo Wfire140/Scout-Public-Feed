@@ -122,9 +122,19 @@ def validate(payload):
         timestamp(payload[field])
     if not isinstance(payload["searches"], list) or len(payload["searches"]) > 1000:
         raise ValueError("invalid searches")
-    for search in payload["searches"]:
-        keys(search, SEARCH_REQUIRED, SEARCH_OPTIONAL)
-        for field in ("id", "name", "query"):
+    seen_ids = set()
+    for index, search in enumerate(payload["searches"]):
+        if not isinstance(search, dict):
+            raise ValueError(f"search[{index}] expected object")
+        missing = SEARCH_REQUIRED - search.keys()
+        extra = search.keys() - SEARCH_REQUIRED - SEARCH_OPTIONAL
+        if missing or extra:
+            raise ValueError(f"search[{index}] schema mismatch: missing={sorted(missing)}, extraCount={len(extra)}")
+        string(search["id"], 500)
+        if search["id"] in seen_ids:
+            raise ValueError(f"search[{index}] duplicate id")
+        seen_ids.add(search["id"])
+        for field in ("name", "query"):
             string(search[field], 500)
         timestamp(search["checkedUtc"])
         number(search["resultCount"])
