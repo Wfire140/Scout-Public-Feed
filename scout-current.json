@@ -3,7 +3,7 @@
   "status": "online",
   "publisher": "Scout",
   "scoutVersion": "1.5.1",
-  "generatedUtc": "2026-12-08T04:00:03.1478567+00:00",
+  "generatedUtc": "2026-12-08T12:00:03.2900003+00:00",
   "searches": [
     {
       "id": "8a2d4447-088b-4184-a21e-afeb25246110",
@@ -71,7 +71,7 @@
       "name": "Foot Bass Shake",
       "query": "Dayton BST-2 35 Watt",
       "maximumPrice": 40,
-      "checkedUtc": "2026-12-08T04:00:02.7158559+00:00",
+      "checkedUtc": "2026-12-08T12:00:02.6359373+00:00",
       "resultCount": 0,
       "pricing": {
         "calculatorVersion": 1,
@@ -90,7 +90,7 @@
       "name": "Audio Adapter",
       "query": "USB Audio Adapter AU-MMSA",
       "maximumPrice": 21,
-      "checkedUtc": "2026-12-08T04:00:03.1090293+00:00",
+      "checkedUtc": "2026-12-08T12:00:03.2426224+00:00",
       "resultCount": 0,
       "pricing": {
         "calculatorVersion": 1,
@@ -106,5 +106,5 @@
     }
   ],
   "project": "Scout",
-  "receivedUtc": "2026-12-08T04:00:05.515Z"
+  "receivedUtc": "2026-12-08T12:00:04.887Z"
 }
